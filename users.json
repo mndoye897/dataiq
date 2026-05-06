@@ -1,0 +1,19 @@
+{
+  "users": {
+    "admin": {
+      "id": "admin",
+      "username": "admin",
+      "email": "admin@dataiq.com",
+      "password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+      "role": "admin",
+      "created_at": "2026-05-02T18:24:22.509655",
+      "active": true
+    }
+  },
+  "tokens": {
+    "8G4nDFmlW21NAUpZyJ_jNVGe-cANSswKHNn2LdyMeQo": {
+      "user_id": "admin",
+      "expires": "2026-05-05T09:24:59.532145"
+    }
+  }
+}
