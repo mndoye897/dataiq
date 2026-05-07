@@ -14,17 +14,17 @@ def build_context(session_id: str) -> str:
     if not meta:
         return "Aucune base de données chargée."
     df = get_dataset(session_id)
-    sample_str = df.head(10).to_markdown() if df is not None else ""
+    sample_str = df.head(3).to_markdown() if df is not None else ""
     col_summary = "\n".join(
         f"  - {c['name']} ({c['dtype']}, {c['unique_count']} valeurs uniques)"
-        for c in meta["column_info"]
+        for c in meta["column_info"][:15]
     )
     return f"""
 BASE DE DONNÉES: {meta['name']} ({meta['source_type'].upper()})
 STATISTIQUES: {meta['rows']:,} lignes, {meta['columns']} colonnes, {meta['size_mb']} MB, {meta['null_pct']}% nulls
 COLONNES:
 {col_summary}
-ÉCHANTILLON (10 premières lignes):
+ÉCHANTILLON (3 premières lignes):
 {sample_str}
 """
 
@@ -33,7 +33,7 @@ async def chat_with_gemini(session_id: str, user_message: str, history: list[dic
     context = build_context(session_id)
 
     history_text = ""
-    for msg in history[-10:]:
+    for msg in history[-6:]:
         role = "Utilisateur" if msg["role"] == "user" else "Assistant"
         history_text += f"{role}: {msg['content']}\n"
 
@@ -47,7 +47,7 @@ Historique:
 
 QUESTION: {user_message}
 
-Réponds UNIQUEMENT en JSON valide, sans texte avant ou après:
+Réponds UNIQUEMENT en JSON valide:
 {{
   "answer": "Réponse claire en français",
   "sql": "SELECT ... ou null",
@@ -58,7 +58,7 @@ Réponds UNIQUEMENT en JSON valide, sans texte avant ou après:
     "y_column": "nom_colonne_y",
     "description": "Description"
   }},
-  "insights": ["insight 1", "insight 2", "insight 3"],
+  "insights": ["insight 1", "insight 2"],
   "follow_up_questions": ["question 1", "question 2"]
 }}"""
 

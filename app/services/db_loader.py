@@ -19,6 +19,7 @@ def load_excel(session_id: str, file_path: str) -> dict:
     return _register(session_id, df, Path(file_path).name, "excel")
 
 
+
 def load_sql(session_id: str, connection_string: str, query: str, name: str) -> dict:
     engine = sqlalchemy.create_engine(connection_string)
     df = pd.read_sql(query, engine)
